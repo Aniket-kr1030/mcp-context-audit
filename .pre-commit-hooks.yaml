@@ -1,0 +1,8 @@
+- id: mcp-context-audit
+  name: mcp-context-audit budget gate
+  description: Fail when MCP tool context crosses a token budget or quality floor.
+  entry: mcp-context-audit check
+  language: python
+  types: [json]
+  pass_filenames: true
+  args: [--budget, "8000", --min-score, "60"]

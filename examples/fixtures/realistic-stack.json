@@ -1,0 +1,1988 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/user"
+      ],
+      "tools": [
+        {
+          "name": "read_text_file",
+          "title": "Read Text File",
+          "description": "Read the complete contents of a text file from the filesystem. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_text_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path to the file Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "read_media_file",
+          "title": "Read Media File",
+          "description": "Read an image or audio file and return it base64 encoded. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_media_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path to the media file Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "read_multiple_files",
+          "title": "Read Multiple Files",
+          "description": "Read several files in one call. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_multiple_files arguments",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "title": "Paths",
+                "description": "Absolute paths to read Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "paths"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "write_file",
+          "title": "Write File",
+          "description": "Write content to a file, replacing any existing content. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "write_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path Provide the value exactly as specified by the user where possible."
+              },
+              "content": {
+                "type": "string",
+                "title": "Content",
+                "description": "Full new content Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "edit_file",
+          "title": "Edit File",
+          "description": "Apply line based edits to an existing text file. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "edit_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path Provide the value exactly as specified by the user where possible."
+              },
+              "edits": {
+                "type": "array",
+                "title": "Edits",
+                "description": "Edits to apply Provide the value exactly as specified by the user where possible."
+              },
+              "dry_run": {
+                "type": "boolean",
+                "title": "Dry Run",
+                "description": "Preview without writing Provide the value exactly as specified by the user where possible.",
+                "default": false
+              }
+            },
+            "required": [
+              "path",
+              "edits"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_directory",
+          "title": "Create Directory",
+          "description": "Create a directory, including parents as needed. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_directory arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute directory path Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_directory",
+          "title": "List Directory",
+          "description": "List entries in a directory with file and directory markers. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_directory arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute directory path Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_directory_with_sizes",
+          "title": "List Directory With Sizes",
+          "description": "List a directory with entry sizes and totals. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_directory_with_sizes arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute directory path Provide the value exactly as specified by the user where possible."
+              },
+              "sort_by": {
+                "type": "string",
+                "title": "Sort By",
+                "description": "Sort order Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "directory_tree",
+          "title": "Directory Tree",
+          "description": "Return a recursive JSON tree of a directory. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "directory_tree arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute directory path Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "move_file",
+          "title": "Move File",
+          "description": "Move or rename a file or directory. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "move_file arguments",
+            "properties": {
+              "source": {
+                "type": "string",
+                "title": "Source",
+                "description": "Current absolute path Provide the value exactly as specified by the user where possible."
+              },
+              "destination": {
+                "type": "string",
+                "title": "Destination",
+                "description": "New absolute path Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "source",
+              "destination"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "search_files",
+          "title": "Search Files",
+          "description": "Search recursively for files matching a glob pattern. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_files arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Root directory Provide the value exactly as specified by the user where possible."
+              },
+              "pattern": {
+                "type": "string",
+                "title": "Pattern",
+                "description": "Glob pattern Provide the value exactly as specified by the user where possible."
+              },
+              "exclude_patterns": {
+                "type": "array",
+                "title": "Exclude Patterns",
+                "description": "Patterns to exclude Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path",
+              "pattern"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "get_file_info",
+          "title": "Get File Info",
+          "description": "Get size, timestamps and permissions for a file. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "get_file_info arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_allowed_directories",
+          "title": "List Allowed Directories",
+          "description": "List the directories this server is allowed to access. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_allowed_directories arguments",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "redacted"
+      },
+      "tools": [
+        {
+          "name": "search_repositories",
+          "title": "Search Repositories",
+          "description": "Search GitHub repositories by query. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_repositories arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Search query Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              },
+              "page": {
+                "type": "integer",
+                "title": "Page",
+                "description": "Page number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "search_code",
+          "title": "Search Code",
+          "description": "Search code across GitHub repositories. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_code arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Code search query Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "search_issues",
+          "title": "Search Issues",
+          "description": "Search issues and pull requests across GitHub. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_issues arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Issue search query Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "search_users",
+          "title": "Search Users",
+          "description": "Search GitHub users. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_users arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "User search query Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "get_file_contents",
+          "title": "Get File Contents",
+          "description": "Get the contents of a file or directory in a repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "get_file_contents arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Path in repo Provide the value exactly as specified by the user where possible."
+              },
+              "ref": {
+                "type": "string",
+                "title": "Ref",
+                "description": "Branch or commit Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_or_update_file",
+          "title": "Create Or Update File",
+          "description": "Create or update a single file in a repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_or_update_file arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Path in repo Provide the value exactly as specified by the user where possible."
+              },
+              "content": {
+                "type": "string",
+                "title": "Content",
+                "description": "File content Provide the value exactly as specified by the user where possible."
+              },
+              "message": {
+                "type": "string",
+                "title": "Message",
+                "description": "Commit message Provide the value exactly as specified by the user where possible."
+              },
+              "branch": {
+                "type": "string",
+                "title": "Branch",
+                "description": "Branch name Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "path",
+              "content",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "push_files",
+          "title": "Push Files",
+          "description": "Push several files in one commit. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "push_files arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "branch": {
+                "type": "string",
+                "title": "Branch",
+                "description": "Branch name Provide the value exactly as specified by the user where possible."
+              },
+              "files": {
+                "type": "array",
+                "title": "Files",
+                "description": "Files to push Provide the value exactly as specified by the user where possible."
+              },
+              "message": {
+                "type": "string",
+                "title": "Message",
+                "description": "Commit message Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "branch",
+              "files",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_repository",
+          "title": "Create Repository",
+          "description": "Create a new GitHub repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_repository arguments",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "description": "Description Provide the value exactly as specified by the user where possible."
+              },
+              "private": {
+                "type": "boolean",
+                "title": "Private",
+                "description": "Whether the repo is private Provide the value exactly as specified by the user where possible.",
+                "default": false
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "fork_repository",
+          "title": "Fork Repository",
+          "description": "Fork a repository to your account or organisation. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "fork_repository arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_branch",
+          "title": "Create Branch",
+          "description": "Create a branch from an existing ref. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_branch arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "branch": {
+                "type": "string",
+                "title": "Branch",
+                "description": "New branch Provide the value exactly as specified by the user where possible."
+              },
+              "from_branch": {
+                "type": "string",
+                "title": "From Branch",
+                "description": "Source branch Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "branch"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_commits",
+          "title": "List Commits",
+          "description": "List commits on a branch. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_commits arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "sha": {
+                "type": "string",
+                "title": "Sha",
+                "description": "Branch or commit Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_issues",
+          "title": "List Issues",
+          "description": "List issues in a repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_issues arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "state": {
+                "type": "string",
+                "title": "State",
+                "description": "open, closed or all Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "get_issue",
+          "title": "Get Issue",
+          "description": "Get one issue by number. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "get_issue arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "issue_number": {
+                "type": "integer",
+                "title": "Issue Number",
+                "description": "Issue number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "issue_number"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_issue",
+          "title": "Create Issue",
+          "description": "Create an issue in a repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_issue arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "title": {
+                "type": "string",
+                "title": "Title",
+                "description": "Issue title Provide the value exactly as specified by the user where possible."
+              },
+              "body": {
+                "type": "string",
+                "title": "Body",
+                "description": "Issue body Provide the value exactly as specified by the user where possible."
+              },
+              "labels": {
+                "type": "array",
+                "title": "Labels",
+                "description": "Labels to apply Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "update_issue",
+          "title": "Update Issue",
+          "description": "Update an existing issue. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "update_issue arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "issue_number": {
+                "type": "integer",
+                "title": "Issue Number",
+                "description": "Issue number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              },
+              "title": {
+                "type": "string",
+                "title": "Title",
+                "description": "New title Provide the value exactly as specified by the user where possible."
+              },
+              "state": {
+                "type": "string",
+                "title": "State",
+                "description": "open or closed Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "issue_number"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "add_issue_comment",
+          "title": "Add Issue Comment",
+          "description": "Comment on an issue or pull request. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "add_issue_comment arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "issue_number": {
+                "type": "integer",
+                "title": "Issue Number",
+                "description": "Issue number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              },
+              "body": {
+                "type": "string",
+                "title": "Body",
+                "description": "Comment body Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "issue_number",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_pull_requests",
+          "title": "List Pull Requests",
+          "description": "List pull requests in a repository. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_pull_requests arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "state": {
+                "type": "string",
+                "title": "State",
+                "description": "open, closed or all Provide the value exactly as specified by the user where possible."
+              },
+              "per_page": {
+                "type": "integer",
+                "title": "Per Page",
+                "description": "Results per page Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "get_pull_request",
+          "title": "Get Pull Request",
+          "description": "Get one pull request by number. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "get_pull_request arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "pull_number": {
+                "type": "integer",
+                "title": "Pull Number",
+                "description": "Pull request number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "pull_number"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_pull_request",
+          "title": "Create Pull Request",
+          "description": "Open a pull request. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_pull_request arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "title": {
+                "type": "string",
+                "title": "Title",
+                "description": "PR title Provide the value exactly as specified by the user where possible."
+              },
+              "body": {
+                "type": "string",
+                "title": "Body",
+                "description": "PR body Provide the value exactly as specified by the user where possible."
+              },
+              "head": {
+                "type": "string",
+                "title": "Head",
+                "description": "Source branch Provide the value exactly as specified by the user where possible."
+              },
+              "base": {
+                "type": "string",
+                "title": "Base",
+                "description": "Target branch Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "title",
+              "head",
+              "base"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "merge_pull_request",
+          "title": "Merge Pull Request",
+          "description": "Merge a pull request. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "merge_pull_request arguments",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repository owner Provide the value exactly as specified by the user where possible."
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repository name Provide the value exactly as specified by the user where possible."
+              },
+              "pull_number": {
+                "type": "integer",
+                "title": "Pull Number",
+                "description": "Pull request number Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              },
+              "merge_method": {
+                "type": "string",
+                "title": "Merge Method",
+                "description": "merge, squash or rebase Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "owner",
+              "repo",
+              "pull_number"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres"
+      ],
+      "tools": [
+        {
+          "name": "query",
+          "title": "Query",
+          "description": "Run a read only SQL query against the database. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "query arguments",
+            "properties": {
+              "sql": {
+                "type": "string",
+                "title": "Sql",
+                "description": "SQL query to run Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_tables",
+          "title": "List Tables",
+          "description": "List tables in the database with row estimates. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "list_tables arguments",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "title": "Schema",
+                "description": "Schema name Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "describe_table",
+          "title": "Describe Table",
+          "description": "Describe columns, types and constraints of a table. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "describe_table arguments",
+            "properties": {
+              "table": {
+                "type": "string",
+                "title": "Table",
+                "description": "Table name Provide the value exactly as specified by the user where possible."
+              },
+              "schema": {
+                "type": "string",
+                "title": "Schema",
+                "description": "Schema name Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "table"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "redacted"
+      },
+      "tools": [
+        {
+          "name": "brave_web_search",
+          "title": "Brave Web Search",
+          "description": "Search the web and return titles, URLs and snippets. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "brave_web_search arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Search query Provide the value exactly as specified by the user where possible."
+              },
+              "count": {
+                "type": "integer",
+                "title": "Count",
+                "description": "Number of results Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              },
+              "offset": {
+                "type": "integer",
+                "title": "Offset",
+                "description": "Result offset Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "brave_local_search",
+          "title": "Brave Local Search",
+          "description": "Search for local businesses and places. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "brave_local_search arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Local search query Provide the value exactly as specified by the user where possible."
+              },
+              "count": {
+                "type": "integer",
+                "title": "Count",
+                "description": "Number of results Provide the value exactly as specified by the user where possible.",
+                "default": 30,
+                "examples": [
+                  10,
+                  30,
+                  100
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "tools": [
+        {
+          "name": "create_entities",
+          "title": "Create Entities",
+          "description": "Create entities in the knowledge graph. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_entities arguments",
+            "properties": {
+              "entities": {
+                "type": "array",
+                "title": "Entities",
+                "description": "Entities to create Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "entities"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "create_relations",
+          "title": "Create Relations",
+          "description": "Create relations between entities. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "create_relations arguments",
+            "properties": {
+              "relations": {
+                "type": "array",
+                "title": "Relations",
+                "description": "Relations to create Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "relations"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "add_observations",
+          "title": "Add Observations",
+          "description": "Add observations to existing entities. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "add_observations arguments",
+            "properties": {
+              "observations": {
+                "type": "array",
+                "title": "Observations",
+                "description": "Observations to add Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "observations"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "delete_entities",
+          "title": "Delete Entities",
+          "description": "Delete entities and their relations. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "delete_entities arguments",
+            "properties": {
+              "entity_names": {
+                "type": "array",
+                "title": "Entity Names",
+                "description": "Entity names to delete Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "entity_names"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "search_nodes",
+          "title": "Search Nodes",
+          "description": "Search the knowledge graph by query. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "search_nodes arguments",
+            "properties": {
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Search query Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "open_nodes",
+          "title": "Open Nodes",
+          "description": "Open specific nodes by name. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "open_nodes arguments",
+            "properties": {
+              "names": {
+                "type": "array",
+                "title": "Names",
+                "description": "Node names to open Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "names"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "read_graph",
+          "title": "Read Graph",
+          "description": "Read the whole knowledge graph. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_graph arguments",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

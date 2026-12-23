@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#0b0e14"/>
+  <text x="90" y="420" font-family="monospace" font-size="54" fill="#8a93a6">before your first prompt</text>
+  <rect x="90" y="520" width="900" height="90" rx="14" fill="#1a2030"/>
+  <rect x="90" y="520" width="720" height="90" rx="14" fill="#f5a623"/>
+  <text x="90" y="760" font-family="sans-serif" font-weight="bold" font-size="118" fill="#ffffff">10,242 tokens</text>
+  <text x="90" y="880" font-family="sans-serif" font-size="64" fill="#e6e6e6">of tool context.</text>
+  <text x="90" y="1010" font-family="monospace" font-size="58" fill="#f5a623">mcp-context-audit</text>
+  <text x="90" y="1120" font-family="sans-serif" font-size="48" fill="#8a93a6">Day 2 of bullying GPUs into</text>
+  <text x="90" y="1190" font-family="sans-serif" font-size="48" fill="#8a93a6">doing useful work.</text>
+</svg>

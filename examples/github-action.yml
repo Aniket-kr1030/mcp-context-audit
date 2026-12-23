@@ -1,0 +1,17 @@
+# Copy to .github/workflows/mcp-context-audit.yml in your repo.
+name: MCP context budget
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Aniket-kr1030/mcp-context-audit@main
+        with:
+          config: mcp.json
+          budget: "8000"
+          max-tools: "40"
+          min-score: "60"
+          context: "128000"
+          max-context-share: "0.1"
+          fail-on-severity: "high"

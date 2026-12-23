@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Your MCP tools eat context before your first prompt.
+
+2
+00:00:03,000 --> 00:00:11,000
+Five common servers. Forty-five tools. Ten thousand tokens, gone before you type.
+
+3
+00:00:11,000 --> 00:00:19,000
+Worse, near-duplicate tools are how models pick the wrong tool. So it simulates that too.
+
+4
+00:00:19,000 --> 00:00:29,000
+Give it a budget. It compresses, defers, and gates the total in CI so it cannot grow back.
+
+5
+00:00:29,000 --> 00:00:35,000
+mcp-context-audit. Open source. Day two of bullying GPUs into doing useful work.

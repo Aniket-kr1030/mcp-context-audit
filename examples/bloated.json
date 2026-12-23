@@ -1,0 +1,256 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/user"
+      ],
+      "tools": [
+        {
+          "name": "read_file",
+          "description": "Read the complete contents of a file. Use when you need the full text. Returns the file contents as a string.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to the file"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "search_files",
+          "description": "Search for files matching a pattern in a directory tree. Returns matching file paths.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern"
+              },
+              "root": {
+                "type": "string",
+                "description": "Directory to search from"
+              }
+            },
+            "required": [
+              "pattern",
+              "root"
+            ]
+          }
+        },
+        {
+          "name": "write_file",
+          "description": "Write content to a file, replacing existing content. Do not use for partial edits.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path"
+              },
+              "content": {
+                "type": "string",
+                "description": "Full new content"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ]
+          }
+        },
+        {
+          "name": "do_stuff",
+          "description": "Handle various file stuff etc.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": ""
+              },
+              "options": {}
+            },
+            "required": [
+              "input",
+              "options"
+            ]
+          }
+        }
+      ]
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "redacted-in-real-configs"
+      },
+      "tools": [
+        {
+          "name": "search_code",
+          "description": "Search code across repositories matching a query pattern. Returns matching file paths and snippets.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query"
+              },
+              "repo": {
+                "type": "string",
+                "description": "Owner/name repository"
+              }
+            },
+            "required": [
+              "query",
+              "repo"
+            ]
+          }
+        },
+        {
+          "name": "search_files",
+          "description": "Search for files matching a pattern in a repository tree. Returns matching file paths.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern"
+              },
+              "root": {
+                "type": "string",
+                "description": "Repository to search from"
+              }
+            },
+            "required": [
+              "pattern",
+              "root"
+            ]
+          }
+        },
+        {
+          "name": "create_issue",
+          "description": "Create a GitHub issue. Use when a bug or task needs tracking. Returns the issue number and URL.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repo": {
+                "type": "string",
+                "description": "Owner/name"
+              },
+              "title": {
+                "type": "string",
+                "description": "Issue title"
+              },
+              "body": {
+                "type": "string",
+                "description": "Issue body in markdown"
+              }
+            },
+            "required": [
+              "repo",
+              "title",
+              "body"
+            ]
+          }
+        },
+        {
+          "name": "list_pull_requests",
+          "description": "List open pull requests for a repository. Returns number, title, author and state for each.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repo": {
+                "type": "string",
+                "description": "Owner/name"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "closed",
+                  "all"
+                ],
+                "description": "Filter by state"
+              }
+            },
+            "required": [
+              "repo",
+              "state"
+            ]
+          }
+        }
+      ]
+    },
+    "everything": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "everything-mcp"
+      ],
+      "tools": [
+        {
+          "name": "echo",
+          "description": "",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Text to echo"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          }
+        },
+        {
+          "name": "get_weather",
+          "description": "Get current weather for a city. Returns temperature, conditions and wind.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "description": "City name"
+              },
+              "units": {
+                "type": "string",
+                "description": "metric or imperial"
+              }
+            },
+            "required": [
+              "city",
+              "units"
+            ]
+          }
+        },
+        {
+          "name": "manage_data",
+          "description": "Manage various data things and stuff etc.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "data": {},
+              "mode": {}
+            },
+            "required": [
+              "data",
+              "mode"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

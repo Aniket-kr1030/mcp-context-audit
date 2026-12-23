@@ -1,0 +1,6 @@
+[
+  {"intent": "find files matching a pattern in this repo", "expected": "filesystem/search_files"},
+  {"intent": "search code across repositories", "expected": "github/search_code"},
+  {"intent": "read the complete contents of a file", "expected": "filesystem/read_file"},
+  {"intent": "write content to a file, replacing what is there", "expected": "filesystem/write_file"}
+]

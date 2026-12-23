@@ -1,0 +1,75 @@
+name: mcp-context-audit
+description: Fail CI when MCP tool context crosses a token budget, and post the audit to the step summary.
+author: Aniket Kumar
+inputs:
+  config:
+    description: Path to the MCP config JSON to audit
+    required: true
+  budget:
+    description: Maximum total tool-context tokens
+    required: false
+    default: ""
+  max-tools:
+    description: Maximum number of tools
+    required: false
+    default: ""
+  min-score:
+    description: Minimum description quality score per tool (0-100)
+    required: false
+    default: ""
+  context:
+    description: Context window size for share maths
+    required: false
+    default: "128000"
+  max-context-share:
+    description: Maximum fraction of the context window tools may take, e.g. 0.1
+    required: false
+    default: ""
+  sarif-output:
+    description: Also write SARIF results to this path (for code scanning upload)
+    required: false
+    default: ""
+  fail-on-severity:
+    description: Fail on security findings at or above this severity (critical, high, medium, low, info)
+    required: false
+    default: ""
+  policy:
+    description: Policy pack name (permissive, balanced, strict, enterprise) or JSON file path
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install mcp-context-audit
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Audit summary
+      shell: bash
+      run: |
+        mcp-context-audit audit "${{ inputs.config }}" --format markdown \
+          --compress >> "$GITHUB_STEP_SUMMARY" || true
+    - name: Budget gate
+      shell: bash
+      run: |
+        args=(check "${{ inputs.config }}" --context "${{ inputs.context }}")
+        [ -n "${{ inputs.budget }}" ] && args+=(--budget "${{ inputs.budget }}")
+        [ -n "${{ inputs.max-tools }}" ] && args+=(--max-tools "${{ inputs.max-tools }}")
+        [ -n "${{ inputs.min-score }}" ] && args+=(--min-score "${{ inputs.min-score }}")
+        [ -n "${{ inputs.max-context-share }}" ] && \
+          args+=(--max-context-share "${{ inputs.max-context-share }}")
+        [ -n "${{ inputs.fail-on-severity }}" ] && \
+          args+=(--fail-on-severity "${{ inputs.fail-on-severity }}")
+        [ -n "${{ inputs.policy }}" ] && args+=(--policy "${{ inputs.policy }}")
+        mcp-context-audit "${args[@]}"
+    - name: SARIF report
+      if: inputs.sarif-output != ''
+      shell: bash
+      run: |
+        mcp-context-audit check "${{ inputs.config }}" --format sarif --security \
+          --output "${{ inputs.sarif-output }}" || true
+branding:
+  icon: gauge
+  color: orange

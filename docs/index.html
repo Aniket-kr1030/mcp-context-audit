@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-context-audit: measure MCP tool context cost</title>
+<meta name="description" content="Measure what your MCP tools cost in context before your first prompt. Token cost, quality flags, overlaps, security scan, policy packs, CI gate.">
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e14;color:#e6e6e6;margin:2rem auto;max-width:900px;padding:0 1rem}
+textarea{width:100%;height:220px;background:#121826;color:#e6e6e6;border:1px solid #26314d;border-radius:8px;padding:.6rem;font-family:ui-monospace,monospace;font-size:12px}
+button{background:#f5a623;border:0;border-radius:6px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer}
+code,pre{font-family:ui-monospace,monospace}pre{background:#121826;border:1px solid #26314d;border-radius:8px;padding:.8rem;overflow-x:auto;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.2rem 0}
+.card{background:#121826;border:1px solid #26314d;border-radius:10px;padding:1rem}.card h3{margin:.1rem 0 .4rem;color:#f5a623}
+a{color:#f5a623}h2{margin-top:2.2rem}
+.bar{height:14px;background:#f5a623;border-radius:3px;min-width:2px}
+table{border-collapse:collapse;width:100%}td,th{padding:.35rem .5rem;border-bottom:1px solid #26314d;text-align:left}
+.num{text-align:right;font-variant-numeric:tabular-nums}small{color:#9aa7bd}
+</style></head><body>
+<h1>mcp-context-audit</h1>
+<p>Day 2 of bullying GPUs into doing useful work. Paste an MCP config with
+embedded tool definitions. This page estimates tokens in your browser
+(chars/4, labelled estimate); the CLI counts exactly with tiktoken.
+Nothing leaves this page.</p>
+<textarea id="config"></textarea>
+<p><button id="run">Audit</button> <button id="sample">Load sample</button>
+<span id="status"></span></p>
+<div id="out"></div>
+<h2>What the CLI does</h2>
+<div class="grid">
+<div class="card"><h3>Measure</h3><p>Per-server and per-tool token cost on a real tokenizer, description quality flags with reasons, duplicate and overlap detection, compression savings, cost per 1,000 calls.</p></div>
+<div class="card"><h3>Security scan</h3><p>Heuristic scan for poisoned tool definitions: hidden instructions, invisible unicode, lookalike names, encoded blobs, risky launch config. Severity, evidence, remediation, CI gate.</p></div>
+<div class="card"><h3>Policy packs</h3><p>One named bar for a team: permissive, balanced, strict, enterprise, or your own JSON. Budgets, quality floors, severity ceilings, forbidden capabilities.</p></div>
+<div class="card"><h3>Diff-aware</h3><p>Review a config change by what it introduced: token delta plus new, resolved and persisting security findings. Gate only on new findings.</p></div>
+<div class="card"><h3>Plugins</h3><p>Custom rules in a few lines of Python, loaded only when named explicitly. Findings flow into reports and policy evaluation.</p></div>
+<div class="card"><h3>As an MCP server</h3><p>Agents can audit their own stack: five read-only tools over stdio, 782 tokens of tool definitions, audited by itself.</p></div>
+</div>
+<h2>Install and run</h2>
+<pre>git clone github.com/Aniket-kr1030/mcp-context-audit
+cd mcp-context-audit
+pip install .
+
+mcp-context-audit audit config.json
+mcp-context-audit security config.json --fail-on-severity high
+mcp-context-audit policy check config.json --policy strict
+mcp-context-audit diff before.json after.json --fail-on-new-severity high
+mcp-context-audit serve   # MCP server over stdio</pre>
+<h2>Use it from your agent</h2>
+<pre>{"mcpServers": {"mcp-context-audit": {
+  "command": "mcp-context-audit", "args": ["serve"]}}}</pre>
+<p><small>Day 2 of bullying GPUs into doing useful work. Open source, MIT.
+The demo above estimates in your browser; the CLI counts exactly and
+nothing you paste here leaves this page.</small></p>
+<script>
+const SAMPLE = {"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/user"], "tools": [{"name": "read_file", "description": "Read the complete contents of a file. Use when you need the full text. Returns the file contents as a string.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "description": "Absolute path to the file"}}, "required": ["path"]}}, {"name": "search_files", "description": "Search for files matching a pattern in a directory tree. Returns matching file paths.", "inputSchema": {"type": "object", "properties": {"pattern": {"type": "string", "description": "Glob pattern"}, "root": {"type": "string", "description": "Directory to search from"}}, "required": ["pattern", "root"]}}, {"name": "write_file", "description": "Write content to a file, replacing existing content. Do not use for partial edits.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "description": "Absolute path"}, "content": {"type": "string", "description": "Full new content"}}, "required": ["path", "content"]}}, {"name": "do_stuff", "description": "Handle various file stuff etc.", "inputSchema": {"type": "object", "properties": {"input": {"description": ""}, "options": {}}, "required": ["input", "options"]}}]}, "github": {"command": "docker", "args": ["run", "ghcr.io/github/github-mcp-server"], "env": {"GITHUB_TOKEN": "redacted-in-real-configs"}, "tools": [{"name": "search_code", "description": "Search code across repositories matching a query pattern. Returns matching file paths and snippets.", "inputSchema": {"type": "object", "properties": {"query": {"type": "string", "description": "Search query"}, "repo": {"type": "string", "description": "Owner/name repository"}}, "required": ["query", "repo"]}}, {"name": "search_files", "description": "Search for files matching a pattern in a repository tree. Returns matching file paths.", "inputSchema": {"type": "object", "properties": {"pattern": {"type": "string", "description": "Glob pattern"}, "root": {"type": "string", "description": "Repository to search from"}}, "required": ["pattern", "root"]}}, {"name": "create_issue", "description": "Create a GitHub issue. Use when a bug or task needs tracking. Returns the issue number and URL.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string", "description": "Owner/name"}, "title": {"type": "string", "description": "Issue title"}, "body": {"type": "string", "description": "Issue body in markdown"}}, "required": ["repo", "title", "body"]}}, {"name": "list_pull_requests", "description": "List open pull requests for a repository. Returns number, title, author and state for each.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string", "description": "Owner/name"}, "state": {"type": "string", "enum": ["open", "closed", "all"], "description": "Filter by state"}}, "required": ["repo", "state"]}}]}, "everything": {"command": "npx", "args": ["-y", "everything-mcp"], "tools": [{"name": "echo", "description": "", "inputSchema": {"type": "object", "properties": {"message": {"type": "string", "description": "Text to echo"}}, "required": ["message"]}}, {"name": "get_weather", "description": "Get current weather for a city. Returns temperature, conditions and wind.", "inputSchema": {"type": "object", "properties": {"city": {"type": "string", "description": "City name"}, "units": {"type": "string", "description": "metric or imperial"}}, "required": ["city", "units"]}}, {"name": "manage_data", "description": "Manage various data things and stuff etc.", "inputSchema": {"type": "object", "properties": {"data": {}, "mode": {}}, "required": ["data", "mode"]}}]}}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toolsFrom(data){
+  const out=[];
+  const add=(server,list)=>{(list||[]).forEach(t=>out.push({server,name:t.name||"?",
+    description:t.description||"",schema:t.inputSchema||t.parameters||{}}))};
+  if(Array.isArray(data)) data.forEach((s,i)=>add(s.name||("server-"+(i+1)),s.tools));
+  else if(Array.isArray(data.tools)) add("manifest",data.tools);
+  else {const servers=data.mcpServers||data.servers||data;
+    Object.entries(servers).forEach(([name,s])=>add(name,Array.isArray(s)?s:s.tools));}
+  return out;
+}
+function estimate(tool){
+  const text=tool.name+"\n"+tool.description+"\n"+JSON.stringify(tool.schema);
+  return Math.max(1,Math.round(text.length/4));
+}
+function audit(){
+  let data; try{data=JSON.parse($("config").value);}
+  catch(e){$("status").textContent="Invalid JSON: "+e.message;return;}
+  const tools=toolsFrom(data).map(t=>({...t,tokens:estimate(t)}))
+    .sort((a,b)=>b.tokens-a.tokens);
+  const total=tools.reduce((s,t)=>s+t.tokens,0);
+  const max=tools.length?tools[0].tokens:1;
+  const names={}; tools.forEach(t=>{names[t.name]=(names[t.name]||0)+1});
+  const dupes=Object.keys(names).filter(n=>names[n]>1);
+  $("status").textContent="";
+  $("out").innerHTML="<p><strong>"+total.toLocaleString()+" estimated tokens</strong> across "+
+    tools.length+" tools ("+(100*total/128000).toFixed(1)+"% of a 128k window)."+
+    (dupes.length?" Duplicate tool names: "+dupes.map(esc).join(", ")+".":"")+"</p>"+
+    "<table><tr><th>Tool</th><th class=num>Est. tokens</th><th></th></tr>"+
+    tools.map(t=>"<tr><td>"+esc(t.server)+"/"+esc(t.name)+"<br><small>"+
+      esc(t.description.slice(0,90))+"</small></td><td class=num>"+t.tokens+
+      "</td><td style='width:40%'><div class=bar style='width:"+
+      Math.max(1,Math.round(100*t.tokens/max))+"%'></div></td></tr>").join("")+"</table>"+
+    "<p><small>Exact counts, quality flags, overlaps, compression and CI gate: "+
+    "pip install mcp-context-audit (CLI). Estimate only on this page.</small></p>";
+}
+$("run").onclick=audit;
+$("sample").onclick=()=>{$("config").value=JSON.stringify(SAMPLE,null,2);audit();};
+$("config").value=JSON.stringify(SAMPLE,null,2);audit();
+</script></body></html>

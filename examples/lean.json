@@ -1,0 +1,72 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/user"
+      ],
+      "tools": [
+        {
+          "name": "read_file",
+          "description": "Read the complete contents of a file. Use when you need the full text. Returns the file contents as a string.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to the file"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "search_files",
+          "description": "Search for files matching a pattern in a directory tree. Returns matching file paths.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern"
+              },
+              "root": {
+                "type": "string",
+                "description": "Directory to search from"
+              }
+            },
+            "required": [
+              "pattern",
+              "root"
+            ]
+          }
+        },
+        {
+          "name": "write_file",
+          "description": "Write content to a file, replacing existing content. Do not use for partial edits.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path"
+              },
+              "content": {
+                "type": "string",
+                "description": "Full new content"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

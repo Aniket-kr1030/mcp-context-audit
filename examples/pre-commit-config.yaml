@@ -1,0 +1,8 @@
+# Copy into your repo's .pre-commit-config.yaml, then: pre-commit install
+repos:
+  - repo: https://github.com/Aniket-kr1030/mcp-context-audit
+    rev: main
+    hooks:
+      - id: mcp-context-audit
+        files: ^(mcp\.json|\.mcp\.json|\.vscode/mcp\.json|\.cursor/mcp\.json)$
+        args: [--budget, "8000", --max-tools, "40", --min-score, "60"]

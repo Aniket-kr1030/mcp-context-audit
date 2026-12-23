@@ -1,0 +1,124 @@
+{
+  "mcpServers": {
+    "remote-docs": {
+      "type": "http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer redacted"
+      }
+    },
+    "legacy-events": {
+      "type": "sse",
+      "url": "https://example.com/sse"
+    },
+    "local-files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "server-filesystem",
+        "."
+      ],
+      "tools": [
+        {
+          "name": "read_text_file",
+          "title": "Read Text File",
+          "description": "Read the complete contents of a text file from the filesystem. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_text_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path to the file Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "read_media_file",
+          "title": "Read Media File",
+          "description": "Read an image or audio file and return it base64 encoded. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_media_file arguments",
+            "properties": {
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "description": "Absolute path to the media file Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        },
+        {
+          "name": "read_multiple_files",
+          "title": "Read Multiple Files",
+          "description": "Read several files in one call. Use this tool when the user request clearly needs it. Do not use it for unrelated requests. Returns structured results that should be summarised for the user rather than pasted verbatim. Note: results may be truncated when they are very large, in which case narrow the request and call again. Example: a typical call passes the main argument exactly as the user gave it.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "title": "read_multiple_files arguments",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "title": "Paths",
+                "description": "Absolute paths to read Provide the value exactly as specified by the user where possible."
+              }
+            },
+            "required": [
+              "paths"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "string",
+                "description": "Result payload"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
